@@ -8,15 +8,15 @@
     $colors = $allColors->take(4);
 @endphp
 
-<article class="studio-card">
-    <a href="{{ route('products.show', $product->slug) }}" class="photo-frame block aspect-[4/5]">
+<article class="studio-card group">
+    <a href="{{ route('products.show', $product->slug) }}" class="photo-frame block aspect-[4/5] rounded-none">
         <img
             src="{{ $primaryImage }}"
             alt="{{ $product->name }}"
             width="644"
             height="760"
             loading="lazy"
-            class="{{ $isSoldOut ? 'opacity-60 grayscale' : '' }}"
+            class="transition-transform duration-300 group-hover:scale-[1.03] {{ $isSoldOut ? 'opacity-60 grayscale' : '' }}"
         >
         <div class="absolute top-3 left-3 flex flex-wrap gap-1.5 z-10">
             @if ($isSoldOut)

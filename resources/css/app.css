@@ -46,6 +46,7 @@
   --container-studio: 80rem;
   --shadow-sheet: 1px 2px 0 color-mix(in oklab, oklch(16% 0.032 250) 7%, transparent), 10px 18px 36px -14px color-mix(in oklab, oklch(16% 0.032 250) 32%, transparent);
   --animate-fade-in: fade-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-in-left: slide-in-left 220ms cubic-bezier(0.16, 1, 0.3, 1);
 
   @keyframes fade-in {
     from {
@@ -55,6 +56,17 @@
     to {
       opacity: 1;
       transform: translateY(0);
+    }
+  }
+
+  @keyframes slide-in-left {
+    from {
+      opacity: 0.7;
+      transform: translateX(-100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
     }
   }
 }
@@ -241,7 +253,7 @@
 
   /* Cards, sheets & hairline dividers */
   .studio-card {
-    @apply flex flex-col bg-paper-hi border border-rule rounded-card transition-colors duration-150 hover:border-ink;
+    @apply flex flex-col bg-paper-hi border border-rule/80 rounded-lg overflow-hidden transition-[border-color,box-shadow] duration-200 hover:border-ink/35 hover:shadow-md;
   }
 
   .studio-sheet {
@@ -308,7 +320,7 @@
 
   /* Photo container */
   .photo-frame {
-    @apply relative overflow-hidden rounded-card bg-paper-2;
+    @apply relative overflow-hidden rounded-lg bg-paper-2;
   }
 
   .photo-frame > img {
