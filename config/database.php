@@ -35,7 +35,10 @@ return [
         'sqlite' => [
             'driver' => 'sqlite',
             'url' => env('DB_URL'),
-            'database' => env('DB_DATABASE', database_path('database.sqlite')),
+            'database' => match ($sqliteDb = env('DB_DATABASE')) {
+                null, '', 'laravel', 'cyleron' => database_path('database.sqlite'),
+                default => $sqliteDb,
+            },
             'prefix' => '',
             'foreign_key_constraints' => env('DB_FOREIGN_KEYS', true),
             'busy_timeout' => null,
