@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" fill="none">
+  <rect width="1200" height="400" fill="#ECF0F2"/>
+  <path d="M56 56 H1144 V344 H56 Z" stroke="#17202B" stroke-width="1"/>
+  <path d="M56 120 H1144" stroke="#E27B2E" stroke-width="1"/>
+  <text x="80" y="96" font-family="system-ui, sans-serif" font-size="16" fill="#46535E">Penawaran berlaku saat checkout</text>
+  <text x="80" y="215" font-family="Georgia, serif" font-size="52" fill="#17202B">Beli 2 Gratis 1 dan Promo CYLERON15</text>
+  <text x="80" y="275" font-family="system-ui, sans-serif" font-size="20" fill="#46535E">Gunakan kode BELI2GRATIS1, CYLERON15, HEMAT30K, atau ONGKIRFREE.</text>
+</svg>

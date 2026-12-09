@@ -1,0 +1,389 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme static {
+  /* Fonts */
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-wordmark: 'Cinzel', Georgia, serif;
+
+  /* Cyleron Studio Palette */
+  --color-paper: oklch(97.2% 0.006 215);
+  --color-paper-2: oklch(94% 0.009 215);
+  --color-paper-3: oklch(90.5% 0.011 215);
+  --color-paper-hi: oklch(99% 0.004 215);
+  --color-ink: oklch(16% 0.032 250);
+  --color-ink-2: oklch(34% 0.022 245);
+  --color-muted: oklch(49% 0.018 240);
+  --color-rule: oklch(84% 0.010 225);
+  --color-accent: #F97316;
+  --color-accent-ink: #FFFFFF;
+  --color-focus: #EA580C;
+  --color-error: oklch(52% 0.19 27);
+  --color-success: oklch(50% 0.12 150);
+
+  /* Semantic Status Colors */
+  --color-status-pending-bg: oklch(95% 0.04 85);
+  --color-status-pending-ink: oklch(34% 0.09 75);
+  --color-status-process-bg: oklch(93% 0.035 230);
+  --color-status-process-ink: oklch(30% 0.08 235);
+  --color-status-ship-bg: oklch(94% 0.05 55);
+  --color-status-ship-ink: oklch(34% 0.11 50);
+  --color-status-done-bg: oklch(93% 0.04 152);
+  --color-status-done-ink: oklch(28% 0.09 152);
+  --color-status-cancel-bg: oklch(94% 0.045 25);
+  --color-status-cancel-ink: oklch(34% 0.12 25);
+
+  /* Radii, Shadows, Container & Animations */
+  --radius-card: 0.375rem;
+  --radius-pill: 9999px;
+  --container-studio: 80rem;
+  --shadow-sheet: 1px 2px 0 color-mix(in oklab, oklch(16% 0.032 250) 7%, transparent), 10px 18px 36px -14px color-mix(in oklab, oklch(16% 0.032 250) 32%, transparent);
+  --animate-fade-in: fade-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+:root {
+  color-scheme: light;
+  --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem);
+  --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
+  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --section-gap-s: clamp(2.5rem, 4vw, 4rem);
+  --section-gap: clamp(3rem, 5vw, 5rem);
+  --section-gap-l: clamp(3.5rem, 6vw, 5.5rem);
+  --container: 80rem;
+  --gutter: 2rem;
+  --gap-columns: 1.5rem;
+  --rule-hair: 1px;
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+  --color-dot: color-mix(in oklab, var(--color-ink) 20%, transparent);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+@layer base {
+  html {
+    max-width: 100%;
+    overflow-x: clip;
+    scrollbar-color: var(--color-muted) var(--color-paper);
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply m-0 max-w-full overflow-x-clip bg-paper text-ink font-sans text-base leading-relaxed antialiased caret-accent selection:bg-accent/20 selection:text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-focus;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.16em;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply m-0 min-w-0 font-display font-bold tracking-tight text-balance;
+    font-synthesis: none;
+    overflow-wrap: break-word;
+  }
+
+  h1 {
+    max-width: 20ch;
+    font-size: var(--text-display);
+    line-height: 1.05;
+  }
+
+  h2 {
+    @apply text-2xl leading-snug;
+  }
+
+  h3 {
+    @apply text-lg leading-snug;
+  }
+
+  p {
+    @apply m-0 text-pretty;
+  }
+
+  img,
+  video {
+    @apply block max-w-full h-auto;
+  }
+
+  svg {
+    @apply block;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *:not(.keep-motion),
+    *:not(.keep-motion)::before,
+    *:not(.keep-motion)::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility num {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility price-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer components {
+  .studio-shell {
+    @apply w-full max-w-studio mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .proof {
+    @apply bg-paper;
+    background-image: var(--grain), radial-gradient(circle at 1px 1px, var(--color-dot) 1px, transparent 1.4px);
+    background-size: 160px 160px, 24px 24px;
+  }
+
+  .proof-band {
+    @apply bg-paper-2;
+  }
+
+  .proof-ink {
+    @apply bg-ink text-paper;
+  }
+
+  .guide {
+    @apply h-px w-full bg-accent;
+  }
+
+  .lead {
+    @apply max-w-[52ch] leading-snug;
+    font-size: var(--text-lead);
+  }
+
+  .visually-hidden {
+    @apply sr-only;
+  }
+
+  /* Studio controls */
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-card border border-ink bg-transparent text-ink font-sans text-sm font-medium leading-none whitespace-nowrap no-underline cursor-pointer transition-colors duration-150 hover:bg-paper-2 hover:border-ink active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:opacity-55 disabled:cursor-not-allowed disabled:transform-none;
+  }
+
+  .btn--primary {
+    @apply bg-accent border-accent text-accent-ink font-semibold hover:bg-focus hover:border-focus hover:text-accent-ink;
+  }
+
+  .btn--quiet {
+    @apply bg-paper-hi border-rule text-ink hover:bg-paper-2 hover:border-ink;
+  }
+
+  .btn--danger {
+    @apply bg-transparent border-error text-error hover:bg-status-cancel-bg;
+  }
+
+  .btn--sm {
+    @apply min-h-9 px-4 text-xs;
+  }
+
+  /* Form controls layered cleanly with @tailwindcss/forms */
+  .field {
+    @apply w-full min-w-0 min-h-12 px-4 py-0 rounded-card border border-muted bg-paper-hi text-ink font-sans text-base shadow-none focus:border-ink focus:ring-2 focus:ring-focus/35 focus:outline-none transition-colors duration-150;
+  }
+
+  select.field {
+    @apply pr-10;
+  }
+
+  textarea.field {
+    @apply min-h-24 py-3;
+  }
+
+  .field--sm {
+    @apply min-h-10 text-sm;
+  }
+
+  select.field--sm {
+    @apply pr-9;
+  }
+
+  /* Cards, sheets & hairline dividers */
+  .studio-card {
+    @apply flex flex-col bg-paper-hi border border-rule rounded-card transition-colors duration-150 hover:border-ink;
+  }
+
+  .studio-sheet {
+    @apply bg-paper-hi border border-ink rounded-card shadow-sheet;
+  }
+
+  .studio-well {
+    @apply bg-paper-2 rounded-card;
+  }
+
+  .set {
+    @apply border-t border-ink;
+  }
+
+  .set > * {
+    @apply border-b border-rule;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-pill border border-rule bg-paper-2 text-ink text-xs font-medium leading-tight;
+  }
+
+  .badge--accent {
+    @apply bg-accent border-accent text-accent-ink;
+  }
+
+  .badge--soldout {
+    @apply bg-ink border-ink text-paper;
+  }
+
+  .badge--pending {
+    @apply bg-status-pending-bg border-status-pending-ink text-status-pending-ink;
+  }
+
+  .badge--process {
+    @apply bg-status-process-bg border-status-process-ink text-status-process-ink;
+  }
+
+  .badge--shipped {
+    @apply bg-status-ship-bg border-status-ship-ink text-status-ship-ink;
+  }
+
+  .badge--done {
+    @apply bg-status-done-bg border-status-done-ink text-status-done-ink;
+  }
+
+  .badge--cancel {
+    @apply bg-status-cancel-bg border-status-cancel-ink text-status-cancel-ink;
+  }
+
+  /* Tables */
+  .studio-table {
+    @apply w-full border-collapse font-sans text-sm;
+  }
+
+  .studio-table th {
+    @apply text-left px-4 py-3 border-y border-ink text-ink-2 font-medium text-xs whitespace-nowrap;
+  }
+
+  .studio-table td {
+    @apply p-4 border-b border-rule align-middle;
+  }
+
+  /* Photo container */
+  .photo-frame {
+    @apply relative overflow-hidden rounded-card bg-paper-2;
+  }
+
+  .photo-frame > img {
+    @apply w-full h-full object-cover outline-1 -outline-offset-1 outline-ink/10;
+  }
+
+  /* Navigation & Brand Wordmark */
+  .nav-link {
+    @apply font-sans text-sm font-medium text-ink-2 no-underline whitespace-nowrap py-1 border-b border-transparent transition-colors duration-150 hover:text-ink hover:border-accent;
+  }
+
+  .nav-link[aria-current="page"] {
+    @apply text-ink border-accent;
+  }
+
+  .brand-wordmark {
+    @apply inline-flex items-center align-middle font-wordmark font-semibold uppercase tracking-[0.14em] leading-none;
+  }
+
+  .brand-wordmark--nav {
+    font-size: clamp(0.95rem, 0.5vw + 0.85rem, 1.4375rem);
+  }
+
+  .brand-wordmark--sm {
+    @apply text-xl;
+  }
+
+  .section-space-s {
+    padding-block: var(--section-gap-s);
+  }
+
+  .section-space {
+    padding-block: var(--section-gap);
+  }
+
+  .section-head-ink {
+    @apply font-display font-bold tracking-tight text-ink;
+    font-size: var(--text-section);
+  }
+
+  .muted-copy {
+    @apply text-ink-2;
+  }
+
+  .caption-copy {
+    @apply text-sm text-muted;
+  }
+
+  .rule-top {
+    @apply border-t border-rule;
+  }
+
+  .rule-bottom {
+    @apply border-b border-rule;
+  }
+
+  .rule-ink-top {
+    @apply border-t border-ink;
+  }
+
+  .rule-ink-bottom {
+    @apply border-b border-ink;
+  }
+
+  .text-error {
+    @apply text-error;
+  }
+
+  .text-success {
+    @apply text-success;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
