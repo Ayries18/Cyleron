@@ -18,25 +18,25 @@
 <x-layouts.app title="Cyleron: Wear Your Move | Toko Baju Streetwear">
     {{-- Section 1: Flagship Store Editorial Hero --}}
     <section class="bg-gradient-to-b from-paper-hi to-paper border-b border-rule/70">
-        <div class="studio-shell py-8 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div class="lg:col-span-6 space-y-6">
-                <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-                    <span class="w-5 h-px bg-accent inline-block" aria-hidden="true"></span>
-                    <span>Drop 04 · Essential Streetwear</span>
+        <div class="studio-shell py-7 sm:py-10 lg:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="lg:col-span-6 space-y-5 sm:space-y-6">
+                <div class="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-accent-cta">
+                    <span class="w-6 h-px bg-accent-cta inline-block" aria-hidden="true"></span>
+                    <span>THE ART OF MOVEMENT</span>
                 </div>
 
-                <h1 class="section-head-ink leading-[1.02]">
+                <h1 class="font-display font-bold text-ink tracking-[-0.03em] leading-[0.98] text-[clamp(2.5rem,4.6vw+0.6rem,4.5rem)] max-w-[12ch]">
                     WEAR YOUR MOVE
                 </h1>
 
-                <p class="lead muted-copy max-w-[46ch]">
-                    Siluet modern dengan material pilihan 240–330 GSM. Dirancang untuk kenyamanan sepanjang hari dan karakter minimalis di setiap langkah Anda.
+                <p class="text-base sm:text-lg text-ink-2 leading-relaxed max-w-[44ch]">
+                    Hadir dengan siluet modern dan material pilihan 240–330 GSM. Dirancang untuk menghadirkan kenyamanan, karakter, dan kebebasan bergerak dalam setiap langkah.
                 </p>
 
-                <div class="flex flex-wrap items-center gap-3 pt-1">
-                    <a href="{{ route('catalog.index') }}" class="btn btn--primary rounded-lg">
+                <div class="flex flex-col min-[420px]:flex-row flex-wrap items-stretch min-[420px]:items-center gap-3 pt-1">
+                    <a href="{{ route('catalog.index') }}" class="group btn btn--primary rounded-lg">
                         <span>Belanja Sekarang</span>
-                        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <svg class="w-4 h-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                         </svg>
                     </a>
@@ -45,37 +45,37 @@
                     </a>
                 </div>
 
-                <dl class="grid grid-cols-3 gap-4 pt-5 border-t border-rule/80 text-xs">
-                    <div>
-                        <dt class="caption-copy">Material Pilihan</dt>
-                        <dd class="font-semibold mt-0.5 num text-ink">Heavyweight 240–330 GSM</dd>
+                <dl class="grid grid-cols-3 gap-3 sm:gap-0 sm:divide-x sm:divide-rule/70 pt-5 sm:pt-6 border-t border-rule/80">
+                    <div class="sm:pr-5">
+                        <dt class="text-[11px] font-medium text-muted leading-tight">Material Pilihan</dt>
+                        <dd class="text-xs sm:text-[13px] font-semibold mt-1 num text-ink leading-snug">240–330 GSM</dd>
                     </div>
-                    <div>
-                        <dt class="caption-copy">Pembayaran Aman</dt>
-                        <dd class="font-semibold mt-0.5 text-ink">QRIS, VA &amp; COD</dd>
+                    <div class="sm:px-5">
+                        <dt class="text-[11px] font-medium text-muted leading-tight">Pembayaran Aman</dt>
+                        <dd class="text-xs sm:text-[13px] font-semibold mt-1 text-ink leading-snug">QRIS, VA &amp; COD</dd>
                     </div>
-                    <div>
-                        <dt class="caption-copy">Garansi Tukar</dt>
-                        <dd class="font-semibold mt-0.5 text-ink">Retur Ukuran 7 Hari</dd>
+                    <div class="sm:pl-5">
+                        <dt class="text-[11px] font-medium text-muted leading-tight">Garansi Tukar</dt>
+                        <dd class="text-xs sm:text-[13px] font-semibold mt-1 text-ink leading-snug">Retur 7 Hari</dd>
                     </div>
                 </dl>
             </div>
 
             <div class="lg:col-span-6 min-w-0">
-                <div class="relative overflow-hidden rounded-xl bg-paper-2 aspect-[4/5] lg:aspect-[10/11] shadow-sm">
+                <div class="relative overflow-hidden rounded-xl bg-paper-2 aspect-[4/5] sm:aspect-[4/4.3] lg:aspect-[5/5.4] lg:max-h-[600px] shadow-sm ring-1 ring-ink/8">
                     <img
                         src="{{ asset('images/hero-cyleron.jpg') }}"
                         alt="Model mengenakan kaos boxy charcoal dan celana cargo olive Cyleron"
                         width="900"
                         height="1200"
                         fetchpriority="high"
-                        class="w-full h-full object-cover object-top"
+                        class="w-full h-full object-cover object-[50%_18%]"
                     >
-                    <div class="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent pointer-events-none" aria-hidden="true"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/15 to-transparent pointer-events-none" aria-hidden="true"></div>
 
                     @if ($heroProduct)
-                        <div class="hero-shop-look absolute bottom-3.5 sm:bottom-4 inset-x-3.5 sm:inset-x-4 bg-paper-hi/95 backdrop-blur-md rounded-lg p-3 sm:p-3.5 shadow-lg border border-ink/10 flex items-center gap-3 sm:gap-3.5">
-                            <a href="{{ route('products.show', $heroProduct->slug) }}" class="w-14 h-16 rounded overflow-hidden shrink-0 bg-paper-2 border border-rule/70">
+                        <div class="hero-shop-look absolute bottom-3 sm:bottom-4 inset-x-3 sm:inset-x-4 bg-paper-hi/94 backdrop-blur-md rounded-xl p-2.5 sm:p-3.5 shadow-[0_14px_34px_-10px_rgba(15,23,42,0.32)] ring-1 ring-white/60 border border-ink/10 flex items-center gap-3 sm:gap-3.5">
+                            <a href="{{ route('products.show', $heroProduct->slug) }}" class="w-14 h-[68px] sm:w-16 sm:h-20 rounded-lg overflow-hidden shrink-0 bg-paper-2 ring-1 ring-ink/10">
                                 <img
                                     src="{{ $heroProduct->primaryImageUrl() }}"
                                     alt="{{ $heroProduct->name }}"
@@ -86,27 +86,45 @@
                                 >
                             </a>
 
-                            <div class="min-w-0 flex-1 space-y-0.5">
-                                <div class="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
-                                    Pilihan Terlaris
+                            <div class="min-w-0 flex-1 space-y-1">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
+                                        Pilihan Terlaris
+                                    </span>
+                                    @if ($heroProduct->discountPercent())
+                                        <span class="px-1.5 py-0.5 rounded bg-accent/12 text-accent-cta text-[10px] font-semibold num leading-none">
+                                            Hemat {{ $heroProduct->discountPercent() }}%
+                                        </span>
+                                    @endif
                                 </div>
-                                <a href="{{ route('products.show', $heroProduct->slug) }}" class="block font-semibold text-sm text-ink truncate no-underline hover:underline">
+
+                                <a href="{{ route('products.show', $heroProduct->slug) }}" class="block font-semibold text-xs sm:text-sm text-ink leading-snug truncate no-underline hover:underline">
                                     {{ $heroProduct->name }}
                                 </a>
-                                <div class="flex items-baseline gap-2 flex-wrap">
+
+                                <div class="flex items-center gap-2 flex-wrap">
                                     <span class="font-bold text-sm sm:text-base price-tabular num text-ink">
                                         Rp{{ number_format($heroProduct->effectivePrice(), 0, ',', '.') }}
                                     </span>
                                     @if ($heroProduct->hasDiscount())
-                                        <span class="text-xs line-through price-tabular num caption-copy">
+                                        <span class="text-xs line-through price-tabular num text-muted">
                                             Rp{{ number_format($heroProduct->price, 0, ',', '.') }}
                                         </span>
                                     @endif
-                                    <span class="text-xs caption-copy">· {{ $heroColors->count() }} warna</span>
+                                    @if ($heroColors->isNotEmpty())
+                                        <span class="inline-flex items-center gap-1 text-[11px] text-muted">
+                                            <span class="inline-flex items-center gap-0.5" aria-hidden="true">
+                                                @foreach ($heroColors->take(3) as $hColor)
+                                                    <span class="w-2.5 h-2.5 rounded-full border border-ink/25 inline-block" style="background-color: {{ $hColor->color_hex }};"></span>
+                                                @endforeach
+                                            </span>
+                                            <span>{{ $heroColors->count() }} warna</span>
+                                        </span>
+                                    @endif
                                 </div>
                             </div>
 
-                            <a href="{{ route('products.show', $heroProduct->slug) }}" class="btn btn--primary btn--sm shrink-0">
+                            <a href="{{ route('products.show', $heroProduct->slug) }}" class="btn btn--primary btn--sm rounded-lg shrink-0 !px-3.5 sm:!px-4">
                                 Lihat
                             </a>
                         </div>
@@ -172,122 +190,119 @@
         </div>
     </section>
 
-    {{-- Section 4: Craft & Material Dark Editorial Showcase --}}
-    <section id="craft-section" class="studio-shell py-10 lg:py-14">
-        <div class="bg-ink text-paper rounded-2xl p-6 sm:p-10 lg:p-12 overflow-hidden space-y-8 shadow-sm">
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-paper/15">
-                <div class="space-y-2.5">
-                    <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-                        <span class="w-5 h-px bg-accent inline-block" aria-hidden="true"></span>
-                        <span>Craft &amp; Material</span>
-                    </div>
-                    <h2 class="text-3xl sm:text-4xl font-display font-bold tracking-tight text-paper">
-                        Bahan dan Jahitan
-                    </h2>
-                    <p class="text-sm sm:text-base text-paper/75 max-w-[54ch] leading-relaxed">
-                        Setiap potongan Cyleron dibuat dari kain pilihan bergramasi tinggi dengan konstruksi jahitan presisi agar jatuh rapi, nyaman dipakai seharian, dan tahan lama.
-                    </p>
+    {{-- Section 4: Craft & Material Light Editorial Showcase --}}
+    <section id="craft-section" class="studio-shell py-12 lg:py-16 border-t border-rule/70">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-8 border-b border-rule/70">
+            <div class="space-y-2.5">
+                <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-accent-cta">
+                    <span class="w-5 h-px bg-accent-cta inline-block" aria-hidden="true"></span>
+                    <span>Craft &amp; Material</span>
                 </div>
-
-                <dl class="grid grid-cols-3 gap-4 sm:gap-7 shrink-0 border-t lg:border-t-0 pt-5 lg:pt-0 border-paper/15">
-                    <div>
-                        <dt class="text-lg sm:text-2xl font-bold text-paper num">240–330</dt>
-                        <dd class="text-xs text-paper/65 mt-0.5">Gramasi GSM</dd>
-                    </div>
-                    <div>
-                        <dt class="text-lg sm:text-2xl font-bold text-paper num">±1–2 cm</dt>
-                        <dd class="text-xs text-paper/65 mt-0.5">Toleransi Pola</dd>
-                    </div>
-                    <div>
-                        <dt class="text-lg sm:text-2xl font-bold text-paper">Rantai</dt>
-                        <dd class="text-xs text-paper/65 mt-0.5">Jahitan Bahu</dd>
-                    </div>
-                </dl>
+                <h2 class="section-head-ink">
+                    Bahan dan Jahitan
+                </h2>
+                <p class="text-sm sm:text-base text-ink-2 max-w-[52ch] leading-relaxed">
+                    Setiap potongan Cyleron dibuat dari kain pilihan bergramasi tinggi dengan konstruksi jahitan presisi agar jatuh rapi, nyaman dipakai seharian, dan tahan lama.
+                </p>
             </div>
 
-            @php
-                $craftCards = [
-                    [
-                        'slug' => 'kaos',
-                        'badge' => '240 GSM',
-                        'material' => 'Cotton Combed 20s',
-                        'title' => 'Kaos Boxy',
-                        'desc' => 'Tebal, adem, dan tidak menerawang dengan kerah rib 3 cm yang kokoh.',
-                        'img' => 'images/products/cut-tee.jpg',
-                        'alt' => 'Detail kerah rib 3 cm dan serat Cotton Combed 240 GSM',
-                    ],
-                    [
-                        'slug' => 'hoodie',
-                        'badge' => '330 GSM',
-                        'material' => 'Heavyweight Fleece',
-                        'title' => 'Hoodie Fleece',
-                        'desc' => 'Jatuh terstruktur dengan tudung lapis ganda tanpa tali yang bersih.',
-                        'img' => 'images/products/cut-hoodie.jpg',
-                        'alt' => 'Detail tudung lapis ganda Hoodie Fleece 330 GSM',
-                    ],
-                    [
-                        'slug' => 'kemeja',
-                        'badge' => '190 GSM',
-                        'material' => 'Cotton Ripstop & Twill',
-                        'title' => 'Kemeja Ripstop',
-                        'desc' => 'Tenun kotak anti-sobek dan rayon twill adem untuk aktivitas harian.',
-                        'img' => 'images/products/detail-ripstop.jpg',
-                        'alt' => 'Detail jahitan saku dan tenun Cotton Ripstop 190 GSM',
-                    ],
-                    [
-                        'slug' => 'celana',
-                        'badge' => '13 Oz',
-                        'material' => 'Nylon Crinkle & Denim',
-                        'title' => 'Cargo & Denim',
-                        'desc' => 'Nylon crinkle water-repellent serta denim carpenter non-stretch.',
-                        'img' => 'images/products/detail-denim.jpg',
-                        'alt' => 'Detail makro tenunan diagonal Denim 13 Oz',
-                    ],
-                ];
-            @endphp
+            <dl class="grid grid-cols-3 gap-4 sm:gap-0 sm:divide-x sm:divide-rule/70 shrink-0 pt-5 lg:pt-0 border-t lg:border-t-0 border-rule/70">
+                <div class="sm:pr-6">
+                    <dt class="text-lg sm:text-2xl font-bold text-ink num">240–330</dt>
+                    <dd class="text-xs text-muted mt-0.5">Gramasi GSM</dd>
+                </div>
+                <div class="sm:px-6">
+                    <dt class="text-lg sm:text-2xl font-bold text-ink num">±1–2 cm</dt>
+                    <dd class="text-xs text-muted mt-0.5">Toleransi Pola</dd>
+                </div>
+                <div class="sm:pl-6">
+                    <dt class="text-lg sm:text-2xl font-bold text-ink">Rantai</dt>
+                    <dd class="text-xs text-muted mt-0.5">Jahitan Bahu</dd>
+                </div>
+            </dl>
+        </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-                @foreach ($craftCards as $card)
-                    <a
-                        href="{{ route('catalog.index', ['kategori' => $card['slug']]) }}"
-                        class="group rounded-xl bg-paper/[0.05] border border-paper/12 hover:border-accent/70 hover:bg-paper/[0.08] overflow-hidden flex flex-col no-underline transition-[border-color,background-color] duration-200"
-                    >
-                        <div class="relative aspect-[4/3] overflow-hidden bg-paper/10">
-                            <img
-                                src="{{ asset($card['img']) }}"
-                                alt="{{ $card['alt'] }}"
-                                width="600"
-                                height="450"
-                                loading="lazy"
-                                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                            >
-                            <div class="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent pointer-events-none" aria-hidden="true"></div>
-                            <span class="absolute top-3 left-3 bg-ink/85 backdrop-blur-sm border border-paper/15 text-paper text-[11px] font-semibold num px-2.5 py-1 rounded-full">
-                                {{ $card['badge'] }}
-                            </span>
+        @php
+            $craftCards = [
+                [
+                    'slug' => 'kaos',
+                    'badge' => '240 GSM',
+                    'material' => 'Cotton Combed 20s',
+                    'title' => 'Kaos Boxy',
+                    'desc' => 'Tebal, adem, dan tidak menerawang dengan kerah rib 3 cm yang kokoh.',
+                    'img' => 'images/products/cut-tee.jpg',
+                    'alt' => 'Detail kerah rib 3 cm dan serat Cotton Combed 240 GSM',
+                ],
+                [
+                    'slug' => 'hoodie',
+                    'badge' => '330 GSM',
+                    'material' => 'Heavyweight Fleece',
+                    'title' => 'Hoodie Fleece',
+                    'desc' => 'Jatuh terstruktur dengan tudung lapis ganda tanpa tali yang bersih.',
+                    'img' => 'images/products/cut-hoodie.jpg',
+                    'alt' => 'Detail tudung lapis ganda Hoodie Fleece 330 GSM',
+                ],
+                [
+                    'slug' => 'kemeja',
+                    'badge' => '190 GSM',
+                    'material' => 'Cotton Ripstop & Twill',
+                    'title' => 'Kemeja Ripstop',
+                    'desc' => 'Tenun kotak anti-sobek dan rayon twill adem untuk aktivitas harian.',
+                    'img' => 'images/products/detail-ripstop.jpg',
+                    'alt' => 'Detail jahitan saku dan tenun Cotton Ripstop 190 GSM',
+                ],
+                [
+                    'slug' => 'celana',
+                    'badge' => '13 Oz',
+                    'material' => 'Nylon Crinkle & Denim',
+                    'title' => 'Cargo & Denim',
+                    'desc' => 'Nylon crinkle water-repellent serta denim carpenter non-stretch.',
+                    'img' => 'images/products/detail-denim.jpg',
+                    'alt' => 'Detail makro tenunan diagonal Denim 13 Oz',
+                ],
+            ];
+        @endphp
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            @foreach ($craftCards as $card)
+                <a
+                    href="{{ route('catalog.index', ['kategori' => $card['slug']]) }}"
+                    class="studio-card group no-underline flex flex-col"
+                >
+                    <div class="relative aspect-[4/3] overflow-hidden bg-paper-2">
+                        <img
+                            src="{{ asset($card['img']) }}"
+                            alt="{{ $card['alt'] }}"
+                            width="600"
+                            height="450"
+                            loading="lazy"
+                            class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        >
+                        <span class="absolute top-3 left-3 bg-paper-hi/95 backdrop-blur-sm border border-rule/80 text-ink text-[11px] font-semibold num px-2.5 py-1 rounded-full shadow-xs">
+                            {{ $card['badge'] }}
+                        </span>
+                    </div>
+
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent-cta">
+                                {{ $card['material'] }}
+                            </div>
+                            <h3 class="text-base font-bold text-ink">
+                                {{ $card['title'] }}
+                            </h3>
+                            <p class="text-xs sm:text-[13px] text-ink-2 leading-relaxed">
+                                {{ $card['desc'] }}
+                            </p>
                         </div>
 
-                        <div class="p-4 flex-1 flex flex-col justify-between gap-3">
-                            <div class="space-y-1.5">
-                                <div class="text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">
-                                    {{ $card['material'] }}
-                                </div>
-                                <h3 class="text-base font-semibold text-paper">
-                                    {{ $card['title'] }}
-                                </h3>
-                                <p class="text-xs text-paper/70 leading-relaxed">
-                                    {{ $card['desc'] }}
-                                </p>
-                            </div>
-
-                            <div class="pt-2 border-t border-paper/10 flex items-center justify-between text-xs font-semibold text-paper/90 group-hover:text-accent transition-colors">
-                                <span>Lihat Koleksi</span>
-                                <span class="group-hover:translate-x-0.5 transition-transform" aria-hidden="true">→</span>
-                            </div>
+                        <div class="pt-3 border-t border-rule/70 flex items-center justify-between text-xs font-semibold text-ink group-hover:text-accent-cta transition-colors">
+                            <span>Lihat Koleksi</span>
+                            <span class="group-hover:translate-x-0.5 transition-transform" aria-hidden="true">→</span>
                         </div>
-                    </a>
-                @endforeach
-            </div>
+                    </div>
+                </a>
+            @endforeach
         </div>
     </section>
 

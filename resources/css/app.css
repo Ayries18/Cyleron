@@ -23,6 +23,8 @@
   --color-muted: oklch(49% 0.018 240);
   --color-rule: oklch(84% 0.010 225);
   --color-accent: #F97316;
+  --color-accent-cta: #D64B07;
+  --color-accent-cta-hover: #B83D04;
   --color-accent-ink: #FFFFFF;
   --color-focus: #EA580C;
   --color-error: oklch(52% 0.19 27);
@@ -211,15 +213,15 @@
 
   /* Studio controls */
   .btn {
-    @apply relative inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-card border border-ink bg-transparent text-ink font-sans text-sm font-medium leading-none whitespace-nowrap no-underline cursor-pointer transition-colors duration-150 hover:bg-paper-2 hover:border-ink active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:opacity-55 disabled:cursor-not-allowed disabled:transform-none;
+    @apply relative inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-card border border-ink bg-transparent text-ink font-sans text-sm font-medium leading-none whitespace-nowrap no-underline cursor-pointer transition-[background-color,border-color,color,box-shadow,transform] duration-150 hover:bg-paper-2 hover:border-ink active:scale-[0.985] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:opacity-55 disabled:cursor-not-allowed disabled:transform-none;
   }
 
   .btn--primary {
-    @apply bg-accent border-accent text-accent-ink font-semibold hover:bg-focus hover:border-focus hover:text-accent-ink;
+    @apply bg-accent-cta border-accent-cta text-accent-ink font-semibold hover:bg-accent-cta-hover hover:border-accent-cta-hover hover:shadow-md hover:shadow-accent/20 active:bg-accent-cta-hover;
   }
 
   .btn--quiet {
-    @apply bg-paper-hi border-rule text-ink hover:bg-paper-2 hover:border-ink;
+    @apply bg-paper-hi border-rule text-ink hover:bg-paper-2 hover:border-ink/50 active:bg-paper-3/60;
   }
 
   .btn--danger {
@@ -329,7 +331,7 @@
 
   /* Navigation & Brand Wordmark */
   .nav-link {
-    @apply font-sans text-sm font-medium text-ink-2 no-underline whitespace-nowrap py-1 border-b border-transparent transition-colors duration-150 hover:text-ink hover:border-accent;
+    @apply font-sans text-[13px] font-medium tracking-[0.01em] text-ink-2 no-underline whitespace-nowrap py-1 border-b border-transparent transition-colors duration-150 hover:text-ink hover:border-accent;
   }
 
   .nav-link[aria-current="page"] {
