@@ -394,6 +394,28 @@
   .text-success {
     @apply text-success;
   }
+
+  .drawer-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--color-ink) 16%, transparent) transparent;
+  }
+
+  .drawer-scroll::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .drawer-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .drawer-scroll::-webkit-scrollbar-thumb {
+    background-color: color-mix(in oklab, var(--color-ink) 16%, transparent);
+    border-radius: 9999px;
+  }
+
+  .drawer-scroll:hover::-webkit-scrollbar-thumb {
+    background-color: color-mix(in oklab, var(--color-ink) 28%, transparent);
+  }
 }
 
 @media print {

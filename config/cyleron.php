@@ -7,7 +7,7 @@ return [
         'email' => env('CYLERON_EMAIL', 'halo@cyleron.id'),
         'whatsapp' => env('CYLERON_WHATSAPP', '6281234567890'),
         'instagram' => '@cyleron.id',
-        'origin_address' => 'Jl. Kemang Raya No. 42, Jakarta Selatan, DKI Jakarta 12730',
+        'origin_address' => 'Jl. Blang Krueng, Darussalam, Banda Aceh 23373',
     ],
 
     'midtrans' => [

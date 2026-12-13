@@ -8,7 +8,7 @@
     $colors = $allColors->take(4);
 @endphp
 
-<article class="studio-card group">
+<article class="studio-card group h-full">
     <a href="{{ route('products.show', $product->slug) }}" class="photo-frame block aspect-[4/5] rounded-none">
         <img
             src="{{ $primaryImage }}"
@@ -50,24 +50,24 @@
                 @endif
             </div>
 
-            <a href="{{ route('products.show', $product->slug) }}" class="block font-semibold text-sm sm:text-base leading-snug no-underline text-ink hover:underline">
+            <a href="{{ route('products.show', $product->slug) }}" class="block font-semibold text-sm sm:text-base leading-snug line-clamp-2 no-underline text-ink hover:underline">
                 {{ $product->name }}
             </a>
         </div>
 
-        <div class="pt-2 rule-top flex items-baseline justify-between gap-2">
-            <div>
-                <div class="text-base font-semibold price-tabular num text-ink">
+        <div class="pt-2.5 rule-top flex items-start justify-between gap-2 min-h-[3.25rem]">
+            <div class="min-h-[2.5rem]">
+                <div class="text-base font-semibold price-tabular num text-ink leading-snug">
                     Rp{{ number_format($product->effectivePrice(), 0, ',', '.') }}
                 </div>
                 @if ($product->hasDiscount())
-                    <div class="text-xs line-through price-tabular num caption-copy">
+                    <div class="text-xs line-through price-tabular num caption-copy leading-tight mt-0.5">
                         Rp{{ number_format($product->price, 0, ',', '.') }}
                     </div>
                 @endif
             </div>
 
-            <div class="text-xs num caption-copy">
+            <div class="text-xs num caption-copy pt-0.5 shrink-0">
                 @if ($isSoldOut)
                     <span class="text-error font-medium">Stok habis</span>
                 @else

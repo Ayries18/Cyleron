@@ -43,7 +43,7 @@
 
     <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {{-- Filter Sidebar / Mobile Drawer --}}
-        <aside class="{{ $mobileFiltersOpen ? 'fixed inset-0 flex justify-end bg-ink/45 lg:static lg:block lg:bg-transparent' : 'hidden lg:block' }} lg:col-span-3 min-w-0 z-50">
+        <aside class="{{ $mobileFiltersOpen ? 'fixed inset-0 z-50 flex justify-end bg-ink/45 lg:static lg:z-auto lg:block lg:bg-transparent' : 'hidden lg:block' }} lg:col-span-3 min-w-0">
             <div class="w-80 lg:w-full max-w-full h-full lg:h-auto p-5 overflow-y-auto space-y-6 bg-paper-2 rounded-card">
                 <div class="flex items-center justify-between gap-2 pb-3 rule-bottom">
                     <h2 class="text-base font-bold whitespace-nowrap text-ink">Filter produk</h2>
@@ -163,7 +163,7 @@
             @else
                 <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] gap-4 sm:gap-6">
                     @foreach ($products as $product)
-                        <div wire:key="prod-{{ $product->id }}" class="min-w-0">
+                        <div wire:key="prod-{{ $product->id }}" class="min-w-0 h-full">
                             <x-product-card :product="$product" />
                         </div>
                     @endforeach
