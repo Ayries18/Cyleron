@@ -54,6 +54,16 @@
                             <td style="text-align: right;" class="space-x-1.5 whitespace-nowrap">
                                 <a href="{{ route('admin.orders.show', $order) }}" class="btn btn--primary btn--sm">Proses</a>
                                 <a href="{{ route('admin.orders.label', $order) }}" target="_blank" class="btn btn--quiet btn--sm">Label</a>
+                                <form
+                                    method="POST"
+                                    action="{{ route('admin.orders.destroy', $order) }}"
+                                    class="inline-block"
+                                    onsubmit="return confirm('Hapus pesanan {{ $order->order_number }} secara permanen?')"
+                                >
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn--danger btn--sm">Hapus</button>
+                                </form>
                             </td>
                         </tr>
                     @endforeach

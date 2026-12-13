@@ -109,4 +109,23 @@ class AdminPanelTest extends TestCase
         $this->assertSame(PaymentStatus::Paid, $order->fresh()->payment_status);
         $this->assertSame(OrderStatus::Processing, $order->fresh()->order_status);
     }
+
+    public function test_admin_can_delete_order_and_customer_cannot(): void
+    {
+        $customer = User::where('email', 'aris@cyleron.id')->firstOrFail();
+        $admin = User::where('email', 'admin@cyleron.id')->firstOrFail();
+        $order = Order::firstOrFail();
+
+        $this->actingAs($customer)
+            ->delete(route('admin.orders.destroy', $order))
+            ->assertForbidden();
+
+        $this->assertDatabaseHas('orders', ['id' => $order->id]);
+
+        $this->actingAs($admin)
+            ->delete(route('admin.orders.destroy', $order))
+            ->assertRedirect(route('admin.orders.index'));
+
+        $this->assertDatabaseMissing('orders', ['id' => $order->id]);
+    }
 }

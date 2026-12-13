@@ -2,9 +2,20 @@
     <div class="max-w-5xl space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
             <a href="{{ route('admin.orders.index') }}" class="nav-link">Kembali ke daftar pesanan</a>
-            <a href="{{ route('admin.orders.label', $order) }}" target="_blank" class="btn btn--quiet btn--sm">
-                Cetak label pengiriman
-            </a>
+            <div class="flex items-center gap-2">
+                <a href="{{ route('admin.orders.label', $order) }}" target="_blank" class="btn btn--quiet btn--sm">
+                    Cetak label pengiriman
+                </a>
+                <form
+                    method="POST"
+                    action="{{ route('admin.orders.destroy', $order) }}"
+                    onsubmit="return confirm('Hapus pesanan {{ $order->order_number }} secara permanen?')"
+                >
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn--danger btn--sm">Hapus pesanan</button>
+                </form>
+            </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

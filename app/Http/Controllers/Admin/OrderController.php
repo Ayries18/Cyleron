@@ -13,6 +13,7 @@ use App\Services\Notification\OrderNotificationService;
 use App\Services\OrderService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class OrderController extends Controller
@@ -115,5 +116,25 @@ class OrderController extends Controller
         $order->load(['items', 'user']);
 
         return view('admin.orders.label', compact('order'));
+    }
+
+    public function destroy(Order $order, OrderService $orderService): RedirectResponse
+    {
+        $order->load('payment');
+        $orderNumber = $order->order_number;
+
+        if ($order->order_status === OrderStatus::PendingPayment) {
+            $orderService->cancelOrder($order);
+        }
+
+        if ($order->payment?->proof_image) {
+            Storage::disk('public')->delete($order->payment->proof_image);
+        }
+
+        $order->delete();
+
+        return redirect()
+            ->route('admin.orders.index')
+            ->with('success', "Pesanan {$orderNumber} berhasil dihapus.");
     }
 }

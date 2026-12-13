@@ -82,6 +82,7 @@ Route::middleware(['auth', 'admin'])->prefix('/admin')->name('admin.')->group(fu
     Route::patch('/pesanan/{order}/status', [AdminOrderController::class, 'updateStatus'])->name('orders.status');
     Route::post('/pesanan/{order}/verifikasi', [AdminOrderController::class, 'verifyManualPayment'])->name('orders.verify');
     Route::get('/pesanan/{order}/label', [AdminOrderController::class, 'printLabel'])->name('orders.label');
+    Route::delete('/pesanan/{order}', [AdminOrderController::class, 'destroy'])->name('orders.destroy');
 
     Route::get('/kategori', [CategoryBannerController::class, 'categories'])->name('categories.index');
     Route::post('/kategori', [CategoryBannerController::class, 'storeCategory'])->name('categories.store');

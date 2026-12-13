@@ -26,7 +26,7 @@ class StorefrontTest extends TestCase
 
         $response->assertOk()
             ->assertSee('CYLERON')
-            ->assertSee('WEAR YOUR')
+            ->assertSee('BEYOND THE ORDINARY')
             ->assertSee('images/brand/cyleron-logo.png')
             ->assertSee('favicon.ico')
             ->assertSee('Kaos')

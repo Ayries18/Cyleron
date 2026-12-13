@@ -20,17 +20,17 @@
     <section class="bg-gradient-to-b from-paper-hi to-paper border-b border-rule/70">
         <div class="studio-shell py-7 sm:py-10 lg:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div class="lg:col-span-6 space-y-5 sm:space-y-6">
-                <div class="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-accent-cta">
+                <div class="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-accent-cta">
                     <span class="w-6 h-px bg-accent-cta inline-block" aria-hidden="true"></span>
-                    <span>THE ART OF MOVEMENT</span>
+                    <span>CYLERON</span>
                 </div>
 
                 <h1 class="font-display font-bold text-ink tracking-[-0.03em] leading-[0.98] text-[clamp(2.5rem,4.6vw+0.6rem,4.5rem)] max-w-[12ch]">
-                    WEAR YOUR MOVE
+                    BEYOND THE ORDINARY
                 </h1>
 
-                <p class="text-base sm:text-lg text-ink-2 leading-relaxed max-w-[44ch]">
-                    Hadir dengan siluet modern dan material pilihan 240–330 GSM. Dirancang untuk menghadirkan kenyamanan, karakter, dan kebebasan bergerak dalam setiap langkah.
+                <p class="text-base sm:text-lg text-ink-2 leading-relaxed max-w-[46ch]">
+                    Cyleron adalah label streetwear modern yang memadukan siluet bersih dengan karakter minimalis. Setiap potongannya dibuat dari material pilihan 240–330 GSM agar jatuh rapi, nyaman dipakai seharian, dan bebas mengikuti setiap langkah Anda.
                 </p>
 
                 <div class="flex flex-col min-[420px]:flex-row flex-wrap items-stretch min-[420px]:items-center gap-3 pt-1">
