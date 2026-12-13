@@ -238,9 +238,10 @@ Akses aplikasi melalui **`http://127.0.0.1:8000`**.
 
 ## Pengujian
 
-Jalankan seluruh *feature & unit test* PHPUnit:
+*(Opsional)* Jalankan pengujian otomatis PHPUnit (18 *feature & unit test*) untuk memastikan alur katalog, keranjang, promo, checkout, webhook Midtrans, dan panel admin berjalan normal setelah perubahan kode:
+
 ```powershell
-php artisan test --ansi
+php artisan test
 ```
 
 ---
